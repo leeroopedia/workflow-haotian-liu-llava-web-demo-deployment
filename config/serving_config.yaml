@@ -1,0 +1,40 @@
+# LLaVA Web Demo Deployment Configuration
+# -----------------------------------------
+# This file documents the default configuration for each component.
+# Override these values via command-line arguments to the launch scripts.
+
+controller:
+  host: "localhost"
+  port: 21001
+  dispatch_method: "shortest_queue"  # Options: "lottery", "shortest_queue"
+
+worker:
+  host: "localhost"
+  port: 21002
+  controller_address: "http://localhost:21001"
+  device: "cuda"
+  load_8bit: false
+  load_4bit: false
+  use_flash_attn: false
+  limit_model_concurrency: 5
+
+frontend:
+  host: "0.0.0.0"
+  port: 7860
+  controller_url: "http://localhost:21001"
+  concurrency_count: 16
+  model_list_mode: "once"  # Options: "once", "reload"
+  share: false
+  embed: false
+
+cli:
+  device: "cuda"
+  temperature: 0.2
+  max_new_tokens: 512
+  load_8bit: false
+  load_4bit: false
+
+# Heartbeat settings (defined in src/common/constants.py)
+heartbeat:
+  controller_expiration_seconds: 30
+  worker_interval_seconds: 15

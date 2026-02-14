@@ -1,0 +1,23 @@
+# Core serving dependencies
+fastapi>=0.100.0
+uvicorn>=0.23.0
+gradio>=4.0.0
+requests>=2.31.0
+numpy>=1.24.0
+
+# ML dependencies (required by model worker and CLI)
+torch>=2.0.0
+transformers>=4.36.2
+Pillow>=10.0.0
+
+# LLaVA model (install from source or via pip)
+# pip install git+https://github.com/haotian-liu/LLaVA.git
+
+# Optional: quantization support
+# bitsandbytes>=0.41.0
+
+# Optional: LoRA support
+# peft>=0.6.0
+
+# Optional: Flash Attention 2
+# flash-attn>=2.3.0
